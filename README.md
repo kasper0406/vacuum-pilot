@@ -1,59 +1,66 @@
-# Vacuum wave focusing and merger controls
+# Could we recognize an accelerating gravitational wave?
 
-**New results** · [Independent O3a validation with real glitches](followup/README.md) · [Paper III ray and beam simulations](followup/NUMERICS.md) · [External reviews](reviews/README.md) · [Reproduction steps](followup/METHODS.md)
+This is a numerical experiment and a small search of public LIGO data. We ask whether an unusual, rapidly accelerating sweep could survive the checks used to reject ordinary binary mergers and detector glitches.
 
-## Earlier O1/O2 pilot
+**We found a better way to distinguish simulated sweeps from mergers. We have no evidence so far that vacuum collapse produces these signals in nature.** A detection would require independent evidence for the source, even if a sweep were unmistakable.
 
-[Original pilot](ORIGINAL.md) · [Numerical methods](METHODS.md) · [Can we simulate one echo?](FAMILY390.md) · [Run products](results/)
+[Search plan](search/PLAN.md) · [Detector validation](power/README.md) · [Numerical experiments](followup/NUMERICS.md) · [Original pilot](PILOT.md)
 
-**A binary fit can remove most of a log chirp.** On GW150914, subtracting a fitted binary waveform lowered the peak log-chirp score from 12.11 to 3.48. Fitting the same template removed **89.5% of the noise-weighted power** of a synthetic log chirp with the winning parameters, even in the absence of noise. A falling score alone cannot identify the source.
+## Why look for this shape?
 
-The detector test and the vacuum simulations answer different questions. Neither plane geometry gives a waveform at infinity. There is no detection claim, false-alarm rate, collapse exponent measurement or O4 strain search here.
+[OpenAI’s vacuum collapse papers](https://github.com/openai/math/tree/main/preprints/Vacuum-gravitational-collapse-I-Failure-of-weak-and-strong-cosmic-censorship-in-vacuum-December-30-2026) describe a mathematical construction in which light can escape from regions of arbitrarily high curvature. That raises an observational question. If a sequence of features repeats on shorter and shorter time scales, what might reach a distant detector?
 
-## What changed in the strain study
+A simple possibility is a phase that advances by the same amount every time the remaining time halves. Its frequency rises like the inverse of the remaining time. We call this a **log chirp**. We also try a broader family with frequency proportional to `(t_end − t)^(-p)`. Setting `p = 1` gives the log case. Every test signal has a finite frequency band and duration.
 
-I ran the original 30-template test on three pairs of 32 s Hanford and Livingston records from the [GWOSC tutorial](https://github.com/gwosc-tutorial/LOSC_Event_tutorial/tree/557a873b7306836faea1a321f1cd9d12745e9692). For each event I fitted the two polarizations of its supplied binary waveform and rescanned with the original noise weights and normalization held fixed.
+The papers do not supply a LIGO strain template, a signal strength, or an event rate for this experiment. [Our feasibility assessment](FAMILY390.md) describes the gap between the construction and a simulation of an emitting spacetime.
 
-| Known event | Original peak | Residual at original peak time | Highest residual in that second | Original off-source maximum |
-|---|---:|---:|---:|---:|
-| GW150914 | 12.11 | 1.55 | 3.48 | 3.85 |
-| GW151226 | 4.46 | 2.21 | 4.26 | 3.77 |
-| GW170104 | 7.41 | 2.02 | 3.36 | 4.40 |
+## What the simulations taught us
 
-GW151226 illustrates why the two residual columns matter. Its original maximum at 16.687 s shrank, but a different peak at 16.778 s survived. There are only 25 off-source seconds per event. These maxima have no calibrated significance.
+We simulated light rays and beam focusing, then used a spherical model of massless particles from [Paper III, §9](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-III-Vacuum-waves-and-the-focusing-of-light-December-30-2026/paper.pdf) to compare a clock near the center with one at a fixed radius. We supplied a sequence of pulses and calculated when they arrived. Propagation can change the apparent sweep. The choice of what ticks at the source matters.
 
-![GW150914 coincidence score before and after subtraction, and fraction of synthetic power removed](results/detector.png)
+In 512 synthetic examples a power law with the same duration, cycle count and band edges reproduced the received shape with a median normalized match of **0.99989**. Fitted exponents ranged from **1.41 to 1.90**. Those values describe our examples. Spherical symmetry alone produces no gravitational radiation. The simulation helped choose shapes to test, while the actual radiation from a nonspherical collapse remains unknown.
 
-**Does fitting below 100 Hz predict the higher band?** For GW150914 the 100–400 Hz score fell from 10.10 to 3.07. I also measured whether the low-band prediction reduced weighted high-band residual power. At the power of the GW150914 binary fit, this happened in 75 of 80 binary trials and 30 of 80 log-chirp trials. These are paired placements and phases in one reused record. The result motivates testing prediction on independent data, while the overlap rules out treating a positive change as a reliable classifier.
+[Clock transport](expanded/CLOCKS.md) · [Waveform fits and generator](robust/WAVEFORMS.md) · [Simulation checks](followup/NUMERICS.md)
 
-[Event results](results/binary.csv) · [Injection controls](results/injections.csv) · [Placement and phase tests](results/placement_summary.csv) · [Detector figure PDF](results/detector.pdf)
+![A power law follows the simulated sweep over the tested band](robust/results/surrogate.png)
 
-## What changed in the physics study
+## How we tested the search
 
-I launched a point-source beam through a finite wave with rotating polarization. As the dimensionless angular frequency rose from 16 to 512, the maximum displacement error against the averaged solution fell from **0.291 to 0.00425**, including the focus. On intervals away from the focus and the source, the largest error in local averages of squared shear fell from 0.461 to 0.0787. An independent adaptive solver distinguished the two crossings at 4.47888486 and 4.47888748, close to the averaged value 4.47893735.
+1. **Start with a known merger.** A binary fit removed 89.5% of the power of one artificial log chirp even with no noise present. Subtracting a merger and seeing the signal disappear can be misleading.
+2. **Compare the explanations directly.** We put artificial signals into real Hanford and Livingston noise. At network signal-to-noise ratio 12, predicting the high frequencies from the low ones accepted 190 log chirps and 186 binaries in 676 trials per family. Comparing both explanations across the full band accepted 585 logs and 32 binaries at the same measured accidental coincidence rate. [Frequency-split test](followup/README.md)
+3. **Test against a wider range of mergers and noise.** We now look for a common shape and compatible arrival times at both sites. We use 102 chirps, 390 binary templates and eight nearby stretches to estimate the noise. A stronger qualifying binary can veto a candidate. Ambiguous fits and several glitch warnings halve the score. [Expanded bank](expanded/README.md) · [Noise estimates](robust/README.md) · [Soft veto](power/README.md)
 
-In the collision study I built the full metric and contracted the Riemann tensor at 361 locations on each of four grids. At (0.95, 0.95) the full and original curvature calculations extrapolate to **996.86787 and 996.86783** for same-sign packets. Both use the same evolved fields. The check tests the curvature calculation independently of the original formula.
+### What held up on independent data?
 
-![Signed displacement through a focus and mesh convergence of the two curvature calculations](results/physics.png)
+On six fresh pairs of files from [O3a](https://gwosc.org/O3/O3a/), each search was set to pass 246 of 147,600 artificially time-shifted seconds, or six per hour. This was a benchmark for comparing methods. A discovery requires much stronger evidence. There were 2,236 paired injections per row.
 
-[Pulse results](results/pulse.csv) · [Crossing check](results/roots.json) · [Curvature results](results/curvature.csv) · [Physics figure PDF](results/physics.pdf)
+| Artificial signal | Earlier pooled search | Power laws and soft veto |
+|---|---:|---:|
+| Log chirps recovered | 86.05% | 87.12% |
+| Power laws recovered | 86.99% | 89.58% |
+| Clock sweeps recovered | 86.85% | 89.13% |
+| Lighter binaries mistaken for chirps | 4.34% | 0.72% |
+| Heavier binaries mistaken for chirps | 10.29% | 0.98% |
 
-**The full collapse calculation remains open.** The scale ordering in [Paper V, §9.3](https://github.com/openai/math/blob/a2bbc6fd79ca59f967fa6599169d1e688ca75185/preprints/Vacuum-gravitational-collapse-V-Stable-attractors-and-curvature-growth-in-vacuum-collapse-December-30-2026/paper.pdf) defeats a direct uniform grid even under a very weak separation assumption. The [feasibility note](FAMILY390.md) gives the arithmetic, required initial data and missing radiation measurement.
+The new method recovered 68 logs the earlier search missed and lost 44 others. On labeled glitches, log recovery fell from 108 to 105 of 126. The evidence for rejecting real glitches is still limited. Two difficult known mergers, GW190706_222641 and GW190805_211137, failed all 38 replays each. Both informed the design, so these replays measure stability. [Detailed counts, uncertainties and failures](power/README.md)
 
-## Reproduce
+## Looking for events in nature
 
-The original JAX vacuum log, strain pilot output and both Rust summaries matched byte for byte on an Apple silicon CPU with Python 3.12.7 and JAX 0.11.2 in 64-bit mode. The nine checks in [check.py](check.py) run against the saved results without network access or detector files.
+The next test searches previously unused observing times with the rules fixed in advance. We compare the strongest real coincidence with the strongest accidental one in each shifted search. We also measure how often artificial waves of specified strength and orientation survive the entire selection. This lets a null result constrain the frequency of those signals reaching Earth. Translating that into a rate of vacuum collapse would require a reliable prediction of the emitted waveform and strength.
+
+## How to explore the project
+
+Run these commands from the repository root with Python 3.12. The archived tables and plots are included. Download instructions for the large public data files are in the individual studies.
 
 ```sh
-uv venv --python 3.12 .venv
-uv pip install -r requirements.txt
-.venv/bin/python check.py
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r followup/requirements.txt
+python robust/power_bank.py > example_sweeps.csv
+python power/check.py
+shasum -c POWER.sha256
 ```
 
-To regenerate everything above, use a stable Rust compiler and run the following command. The first run retrieves nine public HDF5 files into `.inputs/` and checks their [SHA-256 hashes](strain/inputs.sha256). Omit `--download` with that cache present.
+[Original methods](METHODS.md) · [Detector reproduction](power/METHODS.md) · [External method critiques](power/reviews/README.md)
 
-```sh
-.venv/bin/python reproduce.py --download
-```
-
-For physics alone, run `vacuum/experiment.py` from its own directory, then run `vacuum/pulse.py`, `vacuum/roots.py` and `vacuum/curvature.py` with the same interpreter. The two compressed grids occupy about 110 MB. The distribution includes the results and scripts, omitting the virtual environment, raw data, grids and third-party papers. All new plots can be rebuilt from the included CSVs with `.venv/bin/python figure.py`.
+This independent project uses data from the [Gravitational Wave Open Science Center](https://gwosc.org/), the [GWTC-2.1 catalog](https://gwosc.org/GWTC-2.1/) and [Gravity Spy](https://zenodo.org/records/5649212). The interpretations are our own. For a much larger search for short signals, see the [LIGO–Virgo–KAGRA O3 burst analysis](https://arxiv.org/abs/2107.03701).
