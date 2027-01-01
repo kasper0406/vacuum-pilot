@@ -1,0 +1,7 @@
+group,threshold,n,second_distinct,second_largest_count,other_distinct,other_largest_count,file_distinct,file_largest_count
+real,floor,414,414,1,414,1,48,21
+real,peak,1,1,1,1,1,1,1
+real,rate,1,1,1,1,1,1,1
+shift,floor,16644,14246,13,14205,9,48,629
+shift,peak,31,20,4,19,6,10,10
+shift,rate,62,39,7,43,7,18,19

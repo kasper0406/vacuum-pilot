@@ -1,0 +1,4 @@
+kind,accepted,preexisting,minimum_power,binary_contrast,binary_sum,penalty,score,timing
+clock,1500,0,9,11,3,10,3,0
+quadrupole,1510,0,8,0,0,12,6,0
+pulsed,845,0,8,237,424,7,9,6
