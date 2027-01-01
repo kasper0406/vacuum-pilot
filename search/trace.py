@@ -34,12 +34,12 @@ def extract():
 
 
 def plot():
-    from figures import plt,TEAL,INK,GOLD,GRID,head,finish
+    from survey_plots import plt,TEAL,INK,GOLD,GRID,head,finish
     data = read(OUT/'trace.csv')
-    fig,axes = plt.subplots(1,2,figsize=(11.5,4.95),sharey=True)
-    fig.subplots_adjust(left=.085,right=.97,bottom=.18,top=.72,wspace=.12)
+    fig,axes = plt.subplots(1,2,figsize=(11.5,4.95),sharey=False)
+    fig.subplots_adjust(left=.085,right=.97,bottom=.18,top=.72,wspace=.20)
     head(fig,'A strong match in both detectors can also occur by chance',
-         'Each panel shows the response to its own winning template. The vertical marks show the selected arrival times.')
+         'Each panel uses its own template and vertical scale. The vertical lines mark the selected arrival times.')
     for j,key in enumerate(('real','shift')):
         ax = axes[j]
         rows = [a for a in data if a['group']==key]
@@ -54,7 +54,7 @@ def plot():
             ax.axvline(dt,color=color,lw=.85,ls='--')
             ax.scatter([dt],[y[np.argmin(abs(t-dt))]],color=color,s=32,zorder=3)
         ax.set_xlim(-110,110)
-        ax.set_ylim(bottom=0)
+        ax.set_ylim(0,1.15*max(float(a[k]) for a in rows for k in ('H','L')))
         ax.set_xlabel('Time from the Hanford peak (ms)')
         ax.grid(axis='y',color=GRID)
         ax.legend(loc='upper right',fontsize=9,frameon=True,facecolor='white',edgecolor='none')

@@ -2,9 +2,11 @@
 
 This is a numerical experiment and a small search of public LIGO data. We ask whether an unusual, rapidly accelerating sweep could survive the checks used to reject ordinary binary mergers and detector glitches.
 
-**We found a better way to distinguish simulated sweeps from mergers. We have no evidence so far that vacuum collapse produces these signals in nature.** A detection would require independent evidence for the source, even if a sweep were unmistakable.
+**No convincing candidate emerged in 20.22 hours of fresh Hanford and Livingston data.** The strongest real coincidence scored 24.16. In 18 of 45 searches with the detectors deliberately shifted apart, an accidental coincidence scored at least that high.
 
-[Search plan](search/PLAN.md) · [Detector validation](power/README.md) · [Numerical experiments](followup/NUMERICS.md) · [Original pilot](PILOT.md)
+We also learned something practical from the simulations. Modeling how strongly the end of the wave is emphasized improved recovery of the weakest simulated quadrupole bursts from **53.6% to 65.9%** at the same measured accidental coincidence rate. The extra templates were tested separately on injections and shifted data.
+
+[New results](search/README.md) · [Search plan](search/PLAN.md) · [Radiation model](search/PHYSICS.md) · [Detector validation](power/README.md) · [Numerical experiments](followup/NUMERICS.md) · [Original pilot](PILOT.md)
 
 ## Why look for this shape?
 
@@ -46,7 +48,13 @@ The new method recovered 68 logs the earlier search missed and lost 44 others. O
 
 ## Looking for events in nature
 
-The next test searches previously unused observing times with the rules fixed in advance. We compare the strongest real coincidence with the strongest accidental one in each shifted search. We also measure how often artificial waves of specified strength and orientation survive the entire selection. This lets a null result constrain the frequency of those signals reaching Earth. Translating that into a rate of vacuum collapse would require a reliable prediction of the emitted waveform and strength.
+We fixed the rules before scoring 24 new pairs of O3a files. The strongest four real coincidences fell within 127 seconds of each other. That interval also produced many strong coincidences after we shifted the detectors apart. The loudest real peak survived 34 of 38 changes to timing and noise estimates. So did the loudest accidental one.
+
+![How the highest real score compares with accidental coincidences and how often the search recovers signals of different strengths](search/results/search.png)
+
+**What does seeing nothing tell us?** No real score crossed the separate, preselected threshold of 25. We injected 48,000 artificial signals into the observed noise. At a received root-sum-square strain of 2 × 10⁻²² Hz⁻¹ᐟ² the search recovered about 92% of the log chirps. Under the tested arrival and signal model, the 90% upper limit is about four such arrivals per day at that strength. Even an event every month could easily escape this short observation.
+
+This constrains a specific class of bursts reaching Earth. We still lack the physical waveform and strength needed to convert the result into a rate of vacuum collapse. [Five strongest coincidences, limits and caveats](search/README.md) · [Reproduction](search/METHODS.md) · [External reviews](search/reviews/README.md)
 
 ## How to explore the project
 
@@ -58,7 +66,8 @@ python3 -m venv .venv
 python -m pip install -r followup/requirements.txt
 python robust/power_bank.py > example_sweeps.csv
 python power/check.py
-shasum -c POWER.sha256
+python search/check.py
+shasum -c SEARCH.sha256
 ```
 
 [Original methods](METHODS.md) · [Detector reproduction](power/METHODS.md) · [External method critiques](power/reviews/README.md)

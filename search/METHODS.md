@@ -66,9 +66,10 @@ Run from the root using the [environment in the README](../README.md). Offline s
 ```sh
 python search/analysis.py
 python search/challenge.py
+python search/paired.py
 python search/clock_check.py
 python search/transfer_test.py
-python search/figures.py
+python search/survey_plots.py
 python search/trace.py
 python search/check.py
 ```
@@ -84,12 +85,15 @@ python search/survey.py noise
 python search/survey.py injections
 python search/analysis.py
 python search/inspect_peaks.py
+python search/diagnostics.py
+python search/cluster.py
 python search/trace.py --extract
 python search/challenge.py --run
 python search/challenge.py
+python search/paired.py
 python search/clock_check.py
 python search/transfer_test.py
-python search/figures.py
+python search/survey_plots.py
 python search/check.py
 ```
 
