@@ -1,0 +1,11 @@
+mode,kind,lost,bank_or_old_veto,ambiguity_only,glitch_only,both_vetoes,rank_floor
+fixed,log,88,2,70,15,1,0
+fixed,power,65,6,38,21,0,0
+fixed,clock,73,6,44,23,0,0
+fixed,binary,109,3,101,0,5,0
+fixed,heavy,188,1,177,2,8,0
+matched,log,88,2,70,15,1,0
+matched,power,66,6,39,21,0,0
+matched,clock,73,6,44,23,0,0
+matched,binary,109,3,101,0,5,0
+matched,heavy,192,1,181,2,8,0

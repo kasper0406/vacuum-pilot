@@ -1,0 +1,23 @@
+LVK, Sec. IV: Poisson context, one pipeline and one band at a time
+2023-08-30T05:07:03Z 2G_GMM expected background 0.198, P(at least one) 17.94%
+2023-08-30T05:07:03Z 2G_XGB expected background 5.865, P(at least one) 99.72%
+2023-12-23T18:25:36Z 2G_XGB expected background 2.884, P(at least one) 94.41%
+
+Table I. Q=9 sine-Gaussian injection recovery thresholds, units of 1e-22 Hz^(-1/2)
+Hz   best h50  2G_XGB h50 / value at 235 Hz
+  36     3.90       7.67
+  48     2.10       3.67
+ 235     0.60       1.00
+ 554     0.90       1.50
+ 849     1.10       2.00
+1304     1.70       2.83
+1615     2.10       3.50
+2477     3.00       5.00
+
+Illustrative log chirps. One cycle per frequency ratio r. 36 through 1615 Hz
+r     cycles   duration_ms   next/previous h_rss (adjacent cycles, beta=1)
+1.2    20.86      148.96            0.761
+1.5     9.38       66.98            0.544
+2.0     5.49       39.18            0.354
+3.0     3.46       24.72            0.192
+5.0     2.36       16.87            0.089

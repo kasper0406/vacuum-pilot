@@ -1,0 +1,5 @@
+SHA256 2afb44a36d1bd7561cdcf704ccd26243978eff9823b3e04a11866e4f626e284b
+SHA256 6777425af4daee88061b1270da035cdd6ee723211f55f3445aa9dea43b2c1ed4
+observed off H seconds 3.329590 L-H ms 3.418 score 3.8548 H 3.8909 L 3.8548 a 1.5 beta -0.5
+observed event H seconds 16.433838 L-H ms -4.639 score 12.1052 H 12.3750 L 12.1052 a 2.0 beta 0.0
+injected injection H seconds 8.499268 L-H ms -6.104 score 18.5343 H 18.9972 L 18.5343 a 4.0 beta 0.0

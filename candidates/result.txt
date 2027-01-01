@@ -1,0 +1,4 @@
+Successive marker gaps, ms: [10.69, 9.97, 11.64, 9.02, 7.12, 6.65, 5.94, 4.04, 3.32, 2.85, 1.90]
+first five gaps: fitted gap ratio 0.913, RMS log residual 0.109, +/-0.5 pixel corner test 0.903..0.923
+last five gaps: fitted gap ratio 0.769, RMS log residual 0.063, +/-0.5 pixel corner test 0.743..0.794
+all gaps: fitted gap ratio 0.840, RMS log residual 0.151, +/-0.5 pixel corner test 0.834..0.845

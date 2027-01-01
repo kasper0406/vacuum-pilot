@@ -1,0 +1,16 @@
+mode,kind,lost,bank_or_old_veto,ambiguity_only,glitch_only,both_vetoes,rank_floor
+fixed,log,93,0,72,20,1,0
+fixed,power,62,2,47,12,1,0
+fixed,clock,71,1,45,25,0,0
+fixed,binary,99,6,89,1,3,0
+fixed,heavy,206,4,189,1,12,0
+matched,log,93,0,72,20,1,0
+matched,power,61,2,46,12,1,0
+matched,clock,71,1,45,25,0,0
+matched,binary,99,6,89,1,3,0
+matched,heavy,203,4,187,1,11,0
+transport,log,93,0,72,20,1,0
+transport,power,62,2,47,12,1,0
+transport,clock,71,1,45,25,0,0
+transport,binary,99,6,89,1,3,0
+transport,heavy,206,4,189,1,12,0

@@ -1,0 +1,22 @@
+{
+  "floors": {
+    "logs": 14.645380973815918,
+    "previous": 15.022407531738281,
+    "wide": 15.458356857299805,
+    "weighted": 16.69796371459961,
+    "glitch": 16.196073532104492,
+    "ambiguity": 16.367015838623047,
+    "both_min": 14.783415794372559,
+    "combined": 15.82838249206543,
+    "win_only": 16.131454467773438,
+    "soft": 15.82838249206543
+  },
+  "source": {
+    "soft.py": "1a4db52eb0ee204a997ff88e22b5236107c836477eb51c23b0f3120a57eb42e2",
+    "extra_pairs.py": "ebea577f7687f942956bb67ce036f15c085454c70e4cf2a0b502582234ac79be",
+    "confirm_soft.py": "32398bfb165728c89322471c42165b547963ec714911dbf264eda0d531178eac",
+    "CONFIRM.md": "4d056c00d0bdc2d5ac94f5c0e0f8e5a2bcc40d3bb95d9316027a72fe78e86a29",
+    "report.py": "13a833581739aecbc63c3da67d54fada48165e5afdfc2dde6966c5a331cd29f3",
+    "results/lock.json": "17840768f1ee0419f1f346e70328a24d30f58cf41b60190741c9e4b58423db70"
+  }
+}

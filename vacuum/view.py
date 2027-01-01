@@ -1,0 +1,40 @@
+from experiment import optics,np
+import matplotlib.pyplot as plt
+plt.rcParams.update({'font.size':11,'axes.spines.top':False,'axes.spines.right':False,'axes.spines.left':False,'axes.spines.bottom':False,'xtick.major.size':0,'ytick.major.size':0,'text.color':'#142e43','axes.labelcolor':'#364e60','xtick.color':'#364e60','ytick.color':'#364e60'})
+fig=plt.figure(figsize=(12,8),facecolor='white')
+fig.text(.07,.93,'Vacuum wave focusing and a merger control',size=23,weight='bold')
+fig.text(.07,.886,'Two reduced simulations in dimensionless units   /   One independent test on LIGO data',size=13)
+a=fig.add_axes([.07,.502,.45,.28])
+b=fig.add_axes([.61,.502,.255,.28])
+c=fig.add_axes([.07,.115,.85,.23])
+for ax in [a,c]:
+    ax.grid(axis='y',color='#dfe6ea')
+    ax.set_axisbelow(True)
+def title(ax,t):
+    ax.set_title(t,loc='left',pad=15,size=13,weight='bold')
+title(a,'01   Light rays cross at a focus')
+x=np.linspace(0,4,16385)
+z=np.asarray(optics(16.,16384))[:,0,:]
+for i,col in enumerate(['#008373','#d46629']):
+    a.plot(x,z[:,i],color=col,label=['Axis X','Axis Y'][i])
+a.plot(x,np.cos(x/np.sqrt(2)),color='#1c344b',ls='--',label='Averaged limit')
+a.axhline(0,color='#586e80',lw=.8)
+a.set(xlim=(0,4),xlabel='Affine parameter',ylabel='Signed separation')
+a.legend(frameon=False,ncol=3,fontsize=9,loc='lower left',bbox_to_anchor=(0,-.01))
+title(b,'02   Colliding wave packets')
+g=np.load('grid1.npz')
+im=b.imshow(np.log10(1+np.abs(g['K'][2:-2,2:-2].T)),extent=(0,1,0,1),origin='lower',cmap='magma',aspect='auto',vmin=0,vmax=5)
+b.set(xlabel='Null coordinate u',ylabel='Null coordinate v')
+fig.colorbar(im,cax=fig.add_axes([.88,.502,.014,.28]),label='log₁₀(1 + |K|)')
+title(c,'03   A known binary merger triggers the log-periodic filter')
+t,s=np.loadtxt('../strain/score_trace.csv',skiprows=1,delimiter=',').T
+c.axvspan(15,18,color='#fbeadf')
+c.plot(t,s,color='#17697b',lw=1)
+c.scatter(t[s.argmax()],s.max(),color='#c44d1e',s=30,zorder=4)
+c.text(17.2,11.65,'GW150914   /   12.11',weight='bold',color='#ad451d')
+c.axhline(3.855,ls='--',lw=1,color='#586e80')
+c.text(2.4,4.52,'Off-source maximum   3.85',fontsize=10)
+c.set(xlim=(2,30),ylim=(0,14),xlabel='Seconds from GPS 1126259446',ylabel='Coincidence score')
+fig.text(.07,.018,'The score has no calibrated significance. The plane-wave models do not predict the strain filter used here.',size=10)
+fig.savefig('../vacuum-pilot.png',dpi=180)
+fig.savefig('/tmp/knreport.png',dpi=70)

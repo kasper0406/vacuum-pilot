@@ -1,0 +1,6 @@
+# Tested on CPython 3.12.7, arm64 macOS, CPU backend.
+jax==0.11.2
+numpy==2.6.0
+matplotlib==3.11.2
+h5py==3.16.0
+scipy==1.18.1

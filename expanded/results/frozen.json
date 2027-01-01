@@ -1,0 +1,23 @@
+{
+  "floors": {
+    "base": 15.528522491455078,
+    "mass": 15.509204864501953,
+    "direct": 15.100091934204102,
+    "guard": 15.528522491455078
+  },
+  "contrast": 1.2008304595947266,
+  "guard": 11.772208062900312,
+  "hashes": {
+    "expanded/PLAN.md": "a892e69d7b822eba40282159e9151a594100c920718141878cb789cf5697c087",
+    "expanded/fresh.py": "9b3923839a6f596fe6ea62a868b175782000f91262672efe4a0e197b6404b980",
+    "expanded/bank.py": "ac5e771439c51d6dcdc5556add453d59edeefe481858e1484a687dc898d60315",
+    "expanded/scoring.py": "f20b2fd82615ff59a3cbff757bf81460be547de57f346399883334789093141b",
+    "followup/detector.py": "223850314c77ba6efaf8360a51ffda39b4ce9bc13f3251a6287d33ebb6eaf8fd",
+    "followup/fetch.py": "67ec1731cc2571c326f70a205c2b31976bd6a610a338cf45d7b286eb1c0010a1",
+    "followup/confirm.py": "9615b575691fb311ff2f49ce99de62225849d2c7222449fe0312447f1a7d43c9",
+    "followup/inputs.json": "5622e39f46bf353a5d389d9fc488f87e52c8cfb2f246b71b1dba18cac0b888f3",
+    "expanded/results/bank.csv": "ed31c1159eba7dc2c00f14b360dfdcd256de115dc859f2e9c3ab5c4fbf045bc9",
+    "expanded/results/cal_noise.csv.gz": "e4ce200efd91fa4d35757e213b524caed0b960973011cafce5d25935f6ad90b4",
+    "expanded/results/cal_injections.csv.gz": "2272ad909db7e52f690248f58bc0460814724914ffd27dd84ab6e310f17a590e"
+  }
+}

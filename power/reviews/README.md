@@ -1,0 +1,9 @@
+# External review record
+
+I ran three external Claude CLI sessions in safe mode with tools disabled, using generic scientific questions. These are method critiques. The reviewer received no project files, strain, private code or results and did not verify the implementation. The raw responses are preserved below.
+
+- [Study design](design.md) emphasized locking choices, individual losses, off-bank signals, ablations and separate treatment of glitch-enriched data. I kept all three six-pair samples separate, applied the full pipeline to shifts and reported both fixed and matched results. I tested unequal responses and actual overlap with labeled noise. A real-sky population and sensitive volume calculation would require additional assumptions.
+- [Ranking and residuals](statistics.md) noted that maximizing the second site is exact for monotone scores. Saturation makes the residual depend on tie handling. The search resolves ties before the consistency check, with no second chance at another lag. Regression tests enumerate all allowed lags and check the winning powers, exact matches and strict thresholds. Nominal chi-square probabilities are not used.
+- [Glitch interpretation](glitches.md) recommended counting parent glitches and distinguishing signal safety from noise rejection. The additional tables count distinct detector-seconds that generated any passing slide. I checked timing offsets, identical injections on nearby control tiles and a subset excluding pairs already triggering before injection. The bootstrap resamples whole file pairs. The analysis does not assume each slide contains a new glitch.
+
+The second, softer rule was designed in response to losses on the initial sample. It has its own [confirmation plan](../CONFIRM.md) and [lock](../results/confirmation.json). Earlier samples remain development evidence for this rule. The main [report](../README.md) distinguishes those results.
