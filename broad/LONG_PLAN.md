@@ -1,0 +1,7 @@
+# Exploratory search for longer sweeps
+
+The fixed source phase experiment at ω = 10 produces 33–39 cycles in band for some placements. In a retrospective equal-count comparison the 302-template bank recovered 184 of 192 such direct sweeps at a received strain of 2 × 10⁻²² Hz⁻¹ᐟ². The 174-template bank recovered 24. This warrants a separate search for comparable structure.
+
+Run the 302-template bank on the 24 primary pairs outside the calibration and paired evaluation sets. These have zero-based indices 2 or 3 modulo four in the [primary sample](sample.json). Their 174-template scores are already known. The study is exploratory and has no independent exposure. It has no role in the [count replication](COUNT_PLAN.md) or primary rate bounds.
+
+Use the same masks, pooled noise, lag grid, ranking, storage floor and 45 shifts as the [primary search](PLAN.md). Compare the loudest real peak with the shifted maxima of the full 302-shape search. Also compare the loudest real peak whose winning shape is one of the 128 additional power laws to each shifted maximum under the same restriction. This selection identifies which templates win. It does not measure the actual number of cycles in a signal. Report both comparisons without optimizing other cuts or combining ranks. Inspect the leading real and shifted long-template matches with the same noise and time-direction diagnostics. Report the total usable time as a subset of the primary exposure.
