@@ -1,0 +1,6 @@
+# External reviews
+
+Two Claude CLI critiques used generic scientific questions in safe mode with project tools disabled. The reviewer received no project files, numerical findings or strain. These are method reviews. The reviewer did not verify implementation or reproduce the observations.
+
+- The [study design review](design.md) motivated explicit margins for paired improvements, other signal classes, shifted noise and binary controls, and separation of the two samples. Actual margins and decisions are in the [plan](../PLAN.md). The survey uses just one bank. We report the fixed calibration's measured rate in each sample. Any discrepancy matters for transferring a threshold.
+- The [rate review](rates.md) distinguishes repeated placement uncertainty from variation in detector noise. The efficiency calculation conditions on the observed files. Noise-only scores at every placement guard against crediting preexisting peaks. The rate construction assumes passing signal arrivals are rare enough to produce distinct seconds. It gives separate bounds by model and strength and omits calibration systematics. Glitch clustering precludes treating shifted counts as independent Poisson experiments.

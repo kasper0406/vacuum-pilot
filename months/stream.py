@@ -95,8 +95,19 @@ def run(stage,workers,wait,cleanup):
         decision = json.loads((RESULT/'decision.json').read_text())
         if not decision['pass']:
             raise ValueError('Validation criteria not met')
+    if stage=='survey':
+        from inspect_hits import retain
+        high = {}
     pairs = [g for g,_ in manifest()[stage]]
     remaining = [g for g in pairs if not completed(g).is_file()]
+    if cleanup or stage=='survey':
+        for g in pairs:
+            if g in remaining or not all((RAW/filename(g,k)).exists() for k in SITES):
+                continue
+            if stage=='survey':
+                retain(g,high,read_pair(g)['passing'])
+            if cleanup:
+                release(g)
     active = {}
     count = len(pairs)-len(remaining)
     live = sum(json.loads(completed(g).read_text())['live'] for g in pairs if g not in remaining)
@@ -105,6 +116,8 @@ def run(stage,workers,wait,cleanup):
             for g in list(active):
                 if active[g].done():
                     seconds,wall = active.pop(g).result()
+                    if stage=='survey':
+                        retain(g,high,read_pair(g)['passing'])
                     if cleanup:
                         release(g)
                     count += 1
