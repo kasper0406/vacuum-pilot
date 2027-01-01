@@ -24,7 +24,8 @@ plt.rcParams.update({'font.size':10,'axes.labelcolor':INK,'text.color':INK,
 
 def finish(fig,name):
     for fmt in ('png','pdf'):
-        fig.savefig(OUT/(name+'.'+fmt),bbox_inches='tight',facecolor='white')
+        metadata = {'CreationDate':None,'ModDate':None} if fmt=='pdf' else {}
+        fig.savefig(OUT/(name+'.'+fmt),bbox_inches='tight',facecolor='white',metadata=metadata)
     plt.close(fig)
 
 
