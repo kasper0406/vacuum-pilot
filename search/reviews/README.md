@@ -1,0 +1,7 @@
+# External review scope
+
+Three separate Claude CLI sessions commented on general methods, with tools and project access disabled. The prompts described hypothetical designs. No local code, strain, event times or numerical results were supplied. These are informal critiques. They did not verify implementation or establish any finding. The raw replies include conditional statements about hypothetical outcomes.
+
+- [Statistical design](statistics.md) covered a two-site time-shift search and the coverage of an upper limit including injection uncertainty. We fixed the two thresholds, retained full minutes of equal exposure, included window edges, and used a one-sided bound appropriate for stratified draws. The shift rank has coarse resolution and is descriptive.
+- [Radiation model](physics.md) considered an imposed rotating quadrupole, derivatives of the taper and comparisons at equal norm. We included the leading frequency-squared term, smooth edges, oversampling, numerical convergence and a second taper. The simulation comparisons use normalized overlaps. The data injections use equal received strain.
+- [Interpretation](interpretation.md) considered what could be concluded in the hypothetical case of a zero count and a post hoc template extension. We distinguish that hypothetical example from the measured counts in the [results](../README.md). Conditioning on received strain removes the effect of inclination on total amplitude. The limits are pointwise. The larger bank has not been used to search unshifted strain for candidates.
