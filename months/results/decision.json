@@ -1,0 +1,28 @@
+{
+  "pass": true,
+  "criteria": {
+    "noise": true,
+    "calibrated_clock": true,
+    "calibrated_gain_1.0": true,
+    "calibrated_gain_2.0": true,
+    "calibrated_efficiency": true,
+    "calibrated_long_quadrupole": true,
+    "calibrated_medium_clock": true,
+    "calibrated_medium_quadrupole": true,
+    "calibrated_quadrupole": true,
+    "calibrated_short_clock": true,
+    "calibrated_short_quadrupole": true,
+    "calibrated_binary": true,
+    "matched_clock": true,
+    "matched_gain_1.0": true,
+    "matched_gain_2.0": true,
+    "matched_efficiency": true,
+    "matched_long_quadrupole": true,
+    "matched_medium_clock": true,
+    "matched_medium_quadrupole": true,
+    "matched_quadrupole": true,
+    "matched_short_clock": true,
+    "matched_short_quadrupole": true,
+    "matched_binary": true
+  }
+}

@@ -133,7 +133,7 @@ class Validation(unittest.TestCase):
         paired = read(RESULT/'validation_pairs.csv')
         self.assertEqual(len(paired),48)
         for a in paired:
-            sub = [t for t in trials if t['kind']==a['kind'] and t['level']==a['level']]
+            sub = [t for t in trials if t['kind']==a['kind'] and float(t['level'])==float(a['level'])]
             self.assertEqual(len(sub),864)
             for k in ('174','302'):
                 threshold = c[a['mode'],k]
@@ -163,4 +163,113 @@ class Validation(unittest.TestCase):
         self.assertEqual(len(criteria),len(v['criteria']))
         self.assertEqual(v['pass'],all(criteria))
         self.assertEqual(v['pass'],all(v['criteria'].values()))
-if __name__=='__main__': unittest.main()
+
+class Survey(unittest.TestCase):
+    def test_survey_data(self):
+        files = check_live(self,'survey')
+        data = check_placements(self,'survey',files)
+        self.assertTrue(all('score174' not in a for a in data))
+
+    def test_counts(self):
+        files = read(RESULT/'live.csv')
+        live = sum(int(t['live']) for t in files)
+        blocks = {int(a['file']):set(map(int,a['blocks'].split())) for a in files}
+        counts = defaultdict(Counter)
+        high = Counter()
+        maxima = defaultdict(float)
+        seen = set()
+        last = None
+        total = 0
+        with gzip.open(RESULT/'passing.csv.gz','rt') as f:
+            for a in csv.DictReader(f):
+                g,t,k = int(a['file']),int(a['second']),int(a['shift'])
+                q = float(a['score'])
+                if g!=last:
+                    self.assertNotIn(g,counts)
+                    seen.clear()
+                    last = g
+                self.assertNotIn((t,k),seen)
+                seen.add((t,k))
+                self.assertGreater(q,s.FLOOR)
+                self.assertIn((t-g)//64*64,blocks[g])
+                self.assertIn((t-g)%64,range(2,62))
+                self.assertLessEqual(abs(float(a['delay'])),5)
+                self.assertIn(k,ORIGINAL)
+                counts[g][k] += 1
+                maxima[k] = max(maxima[k],q)
+                high[k] += int(q>25)
+                total += 1
+        tables = read(RESULT/'shifts.csv')
+        self.assertEqual(len(tables),46)
+        self.assertEqual(sum(int(a['n']) for a in tables),total)
+        for t in tables:
+            k = int(t['shift'])
+            self.assertEqual(int(t['seconds']),live)
+            self.assertEqual(int(t['n']),sum(c[k] for c in counts.values()))
+            self.assertEqual(int(t['above25']),high[k])
+            self.assertEqual(float(t['maximum']),maxima[k])
+
+    def test_details(self):
+        rows = read(RESULT/'detail.csv.gz')
+        calculated = s.soft.scores({k:np.array([float(a[k]) for a in rows]) for k in r.FIELDS})
+        np.testing.assert_allclose(calculated,[float(a['score']) for a in rows])
+        tables = read(RESULT/'shifts.csv')
+        self.assertEqual(sum(a['shift']=='0' for a in rows),int(tables[0]['n']))
+        self.assertTrue(all(int(a['shift'])==0 or float(a['score'])>25 for a in rows))
+        for t in tables:
+            group = [a for a in rows if a['shift']==t['shift'] and float(a['score'])>25]
+            self.assertEqual(len(group),int(t['above25']))
+            selected = [a for a in group if float(a['score'])==float(a['R'])
+                        and float(a['forward'])>=1.5*float(a['reverse'])]
+            self.assertEqual(len(selected),int(t['selected']))
+            self.assertEqual(max((float(a['score']) for a in selected),default=0),float(t['selected_maximum']))
+
+    def test_peaks(self):
+        shifts = read(RESULT/'shifts.csv')
+        diag = read(RESULT/'diagnostics.csv')
+        replays = read(RESULT/'replays.csv')
+        self.assertEqual(sum(a['sample']=='primary' for a in diag),10)
+        for name,path,metric in [('primary','peaks.csv','maximum'),('direction','selected_peaks.csv','selected_maximum')]:
+            if not (RESULT/path).exists():
+                self.assertEqual(max(float(t[metric]) for t in shifts),0)
+                continue
+            for a in read(RESULT/path):
+                group = [v for v in diag if v['sample']==name and v['group']==a['group'] and v['rank']==a['rank']]
+                self.assertEqual(len(group),1)
+                self.assertEqual(group[0]['score'],a['score'])
+                if a['rank']=='1':
+                    check = shifts[:1] if a['group']=='real' else shifts[1:]
+                    self.assertEqual(float(a['score']),max(float(t[metric]) for t in check))
+                if a['group']=='real':
+                    n = sum(float(t[metric])>=float(a['score']) for t in shifts[1:])
+                    self.assertAlmostEqual((1+n)/46,float(a['rank_fraction']))
+                views = [v for v in replays if v['sample']==name and v['group']==a['group'] and v['rank']==a['rank']]
+                self.assertIn(len(views),(19,38))
+                self.assertEqual(len(views),int(group[0]['count']))
+                self.assertEqual(sum(abs(float(t['offset_ms']))<=50 and float(t['score'])>s.FLOOR for t in views),
+                                 int(group[0]['stable']))
+
+    def test_limits(self):
+        live = {a['file']:int(a['live']) for a in read(RESULT/'live.csv')}
+        total = sum(live.values())
+        n = int(read(RESULT/'shifts.csv')[0]['above25'])
+        trials = read(RESULT/'trials.csv.gz')
+        results = read(RESULT/'limits.csv')
+        self.assertEqual(len(results),18)
+        for a in results:
+            sample = [t for t in trials if float(t['level'])==float(a['level']) and t['kind']==a['kind']]
+            self.assertEqual(len(sample),4*len(live))
+            good = [t for t in sample if float(t['pre302'])<=25<float(t['score302']) and abs(float(t['offset302']))<=.05]
+            eps = sum(live[t['file']] for t in good)/(4*total)
+            low = max(0.,eps-np.sqrt(np.log(20)*sum(q*q for q in live.values())/(8*total**2)))
+            self.assertAlmostEqual(float(a['recovery']),eps)
+            self.assertAlmostEqual(float(a['lower95']),low)
+            self.assertEqual(int(a['count']),n)
+            if low:
+                self.assertAlmostEqual(float(a['upper90_day'])*low*total/86400,bound(n))
+            else:
+                self.assertTrue(np.isinf(float(a['upper90_day'])))
+
+
+if __name__=='__main__':
+    unittest.main()
