@@ -176,6 +176,9 @@ class Survey(unittest.TestCase):
         blocks = {int(a['file']):set(map(int,a['blocks'].split())) for a in files}
         counts = defaultdict(Counter)
         high = Counter()
+        calibrated = Counter()
+        cut = next(float(t['threshold']) for t in read(RESULT/'validation_rates.csv')
+                   if t['mode']=='calibrated' and t['shapes']=='302')
         maxima = defaultdict(float)
         seen = set()
         last = None
@@ -198,6 +201,8 @@ class Survey(unittest.TestCase):
                 counts[g][k] += 1
                 maxima[k] = max(maxima[k],q)
                 high[k] += int(q>25)
+                if q>cut:
+                    calibrated[k] += 1
                 total += 1
         tables = read(RESULT/'shifts.csv')
         self.assertEqual(len(tables),46)
@@ -207,6 +212,7 @@ class Survey(unittest.TestCase):
             self.assertEqual(int(t['seconds']),live)
             self.assertEqual(int(t['n']),sum(c[k] for c in counts.values()))
             self.assertEqual(int(t['above25']),high[k])
+            self.assertEqual(int(t['calibrated']),calibrated[k])
             self.assertEqual(float(t['maximum']),maxima[k])
 
     def test_details(self):
@@ -269,6 +275,84 @@ class Survey(unittest.TestCase):
                 self.assertAlmostEqual(float(a['upper90_day'])*low*total/86400,bound(n))
             else:
                 self.assertTrue(np.isinf(float(a['upper90_day'])))
+
+
+
+class Followup(unittest.TestCase):
+    def test_tail(self):
+        rows = read(RESULT/'tail.csv')
+        source = [a for a in read(RESULT/'detail.csv.gz') if float(a['score'])>25]
+        key = lambda a:(a['second'],a['shift'])
+        index = {key(t):t for t in source}
+        self.assertEqual(len(rows),len(index))
+        for t in rows:
+            a = index[key(t)]
+            self.assertEqual(t['score'],a['score'])
+            self.assertEqual(bool(int(t['selected'])),secondary(a))
+            self.assertEqual(timing(a),(float(t['H']),float(t['L'])))
+            self.assertEqual(bool(int(t['label'])),int(t['H1_n'])+int(t['L1_n'])>0)
+        for t in read(RESULT/'label_counts.csv'):
+            items = [q for q in rows if (not int(t['direction_required']) or int(q['selected']))
+                     and (t['records']=='all' or (t['records']=='nearby')==bool(int(q['label'])))]
+            counts = Counter(int(a['shift']) for a in items)
+            self.assertEqual(counts[0],int(t['real']))
+            self.assertAlmostEqual((len(items)-counts[0])/45,float(t['mean']))
+            self.assertEqual(int(t['shifts_ge']),sum(counts[k]>=counts[0] for k in ORIGINAL[1:]))
+
+    def test_unlisted(self):
+        selected = [a for a in read(RESULT/'tail.csv') if a['selected']=='1' and a['label']=='0']
+        real = [a for a in selected if a['shift']=='0']
+        summary = read(RESULT/'unlisted.csv')
+        self.assertEqual([a['H'] for a in real],[a['H'] for a in summary])
+        for a,b in zip(real,summary):
+            self.assertEqual(a['score'],b['score'])
+            shifts = {t['shift'] for t in selected if t['shift']!='0' and float(t['score'])>=float(a['score'])}
+            self.assertEqual(len(shifts),int(b['shifts_ge']))
+            self.assertEqual(int(b['shifts']),45)
+
+    def test_followup_replays(self):
+        peaks = read(RESULT/'tail_real.csv')
+        diag = read(RESULT/'tail_diagnostics.csv')
+        replays = read(RESULT/'tail_replays.csv')
+        self.assertEqual(len(peaks),len(diag))
+        for a,b in zip(peaks,diag):
+            self.assertEqual((a['rank'],a['score'],a['H']),(b['rank'],b['score'],b['H']))
+            views = [t for t in replays if a['rank']==t['rank']]
+            self.assertEqual(len(views),int(b['count']))
+            self.assertEqual(int(b['stable']),sum(float(t['score'])>s.FLOOR and abs(float(t['offset_ms']))<=50
+                                                 for t in views))
+
+    def test_virgo(self):
+        data = read(RESULT/'virgo.csv')
+        groups = defaultdict(list)
+        for a in read(RESULT/'virgo_controls.csv.gz'):
+            groups[a['second']].append(a)
+        real = read(RESULT/'tail_real.csv')
+        self.assertEqual([a['H'] for a in data],[a['H'] for a in real])
+        hashes = json.loads((RESULT/'virgo_hashes.json').read_text())
+        self.assertEqual(set(hashes),{filename(int(a['file']),'V1') for a in data if a['status']!='unavailable'})
+        for a in data:
+            group = groups[a['second']]
+            if a['status']!='checked':
+                self.assertEqual(len(group),0)
+                continue
+            self.assertEqual(len(group),int(a['eligible']))
+            self.assertEqual(len(group),len({t['epoch'] for t in group}))
+            self.assertEqual([t['peak'] for t in group if t['epoch']==a['second']],[a['peak']])
+            self.assertTrue(all(abs(float(t['offset_ms']))<=30 for t in group))
+            ge = [t for t in group if float(t['peak'])>=float(a['peak'])]
+            self.assertEqual(int(a['file_ge']),len(ge))
+            self.assertAlmostEqual(len(ge)/len(group),float(a['fraction']))
+            self.assertEqual(int(a['block_ge']),sum(int(t['epoch'])//64==int(a['second'])//64 for t in ge))
+
+    def test_validation_timing(self):
+        trials = read(RESULT/'validation_trials.csv.gz')
+        for q in read(RESULT/'validation_rates.csv'):
+            n,c = q['shapes'],float(q['threshold'])
+            group = [a for a in trials if a['kind']=='long_clock' and float(a['level'])==2
+                     and float(a['pre'+n])<=c<float(a['score'+n])]
+            self.assertEqual(len(group),{'174':151,'302':811}[n])
+            self.assertEqual(sum(abs(float(a['offset'+n]))<=.05 for a in group),{'174':97,'302':810}[n])
 
 
 if __name__=='__main__':

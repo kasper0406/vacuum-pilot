@@ -39,7 +39,7 @@ def retain(g,high,results):
             tmp.replace(p)
 
 
-def analyze():
+def analyze(all_real=False):
     for k,h in json.loads((BROAD/'labels.json').read_text()).items():
         if inputs.digest(inputs.DATA/k)!=h:
             raise ValueError(k)
@@ -47,7 +47,10 @@ def analyze():
     detail = {(a['second'],a['shift']):a for a in read(RESULT/'detail.csv.gz')}
     b = longer()
     summary,labels,records,traces = [],[],[],[]
-    for name,p in [('primary','peaks.csv'),('direction','selected_peaks.csv')]:
+    streams = [('primary','peaks.csv'),('direction','selected_peaks.csv')]
+    if all_real:
+        streams = [('all','tail_real.csv')]
+    for name,p in streams:
         if not (RESULT/p).exists():
             continue
         for a in read(RESULT/p):
@@ -55,6 +58,8 @@ def analyze():
             g,i = int(a['file']),int(row['block'])
             h,l = timing(row)
             meta = dict(sample=name,group=a['group'],rank=a['rank'],H=h,L=l)
+            if not snapshot(g,i).exists():
+                retain(g,{},[row])
             with np.load(snapshot(g,i)) as stored:
                 x,ws = stored['x'],list(stored['ws'])
             idx = [np.array([int(row[k])-g-i-2]) for k in ('second','other')]
@@ -85,6 +90,10 @@ def analyze():
             summary.append(dict(**meta,score=row['score'],count=len(decisions),stable=sum(z['stable'] for z in decisions),
                          forward=f[0],reverse=v[0],ratio=f[0]/v[0],labels=len(near),
                          within100ms=sum(abs(j['dt_ms'])<=100 for j in near)))
+    if all_real:
+        save(RESULT/'tail_diagnostics.csv',summary)
+        save(RESULT/'tail_replays.csv',records)
+        return
     save(RESULT/'diagnostics.csv',summary)
     save(RESULT/'replays.csv',records)
     save(RESULT/'traces.csv',traces)

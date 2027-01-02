@@ -2,9 +2,11 @@
 
 Light escaping from a region of extreme curvature raises an observational question. If a source there produced a succession of faster and faster oscillations, could we recognize them in LIGO data?
 
-**We found no convincing candidate in 95.15 hours of simultaneous Hanford and Livingston observations.** We could detect strong, smooth examples of the waves we simulated. The most interesting pattern in the recordings was an excess of weaker matches. It disappeared in an independent sample.
+**We found no convincing candidate in 62.36 days of simultaneous Hanford and Livingston observations.** Eighteen seconds passed our fixed threshold. When we shifted one recording in time to measure chance coincidences, we found 18.53 on average.
 
-[Search results](broad/README.md) · [Waveform experiment](broad/METHODS.md) · [Numerical model](expanded/CLOCKS.md) · [Reproduction](broad/METHODS.md#reproduction)
+The search is sensitive enough to constrain one specific possibility. If strong, smooth waves like the long sweeps we simulated reached Earth once a day on average, we would expect to see far more matches. We cannot yet say how often the collapse itself happens.
+
+[Survey and candidate checks](months/README.md) · [Independent validation](months/VALIDATION.md) · [Numerical model](expanded/CLOCKS.md) · [Reproduction](months/METHODS.md#reproduction)
 
 ## What would we expect to see?
 
@@ -26,41 +28,37 @@ The source behavior, scale in seconds and strain strength are assumptions. Extra
 
 ## How we look for a signal
 
-- **Compare both observatories.** Search Hanford and Livingston strain from 32 to 400 Hz for a common waveform with compatible arrival times. Use 174 accelerating shapes and compare them with 390 binary-merger waveforms.
-- **Measure chance coincidences.** Shift the recordings apart so that a single wave cannot line up between sites. Repeat the search at 45 offsets. Compare the strongest real match with the strongest match anywhere in each shifted search.
-- **Measure what we could miss.** Add artificial waves to real detector noise with random sky directions, phases, orientations and arrival times. Measure how often they pass the same cuts. Also test signals played backwards to see how much the search depends on the direction of the sweep.
+- **Compare both observatories.** Search 32–400 Hz for a common waveform arriving within about 10 milliseconds at the two sites. Compare 302 accelerating shapes against 390 binary-merger waveforms. Estimate the noise at each frequency from eight nearby stretches of data.
+- **Measure chance coincidences.** Shift the Livingston recording far enough that a single wave cannot line up between sites. Repeat the entire search at 45 offsets. A loud coincidence matters only if it stands out against the loudest coincidences in these searches.
+- **Measure what we could miss.** Add artificial waves to real detector noise with random sky directions, phases, orientations and arrival times. Check whether the search finds them at the right time. Compare rising and time-reversed waveforms to test whether a match really favors rising frequency.
 
-### Can ordinary mergers fool the search?
+## What did the simulations teach us?
 
-Yes. A binary fit can absorb much of a chirp, so we compare the two explanations across the full frequency band. We estimate noise at each frequency by combining eight nearby stretches of data. A stronger binary fit can reject a match, while an ambiguous fit or an uneven response across frequency bands can halve its score.
+**The number of oscillations matters.** A rhythm inspired by an illustration in [Paper V](https://github.com/openai/math/tree/main/preprints/Vacuum-gravitational-collapse-V-Stable-attractors-and-curvature-growth-in-vacuum-collapse-December-30-2026) can produce 33–39 cycles between 35 and 350 Hz in the timing model. We tested the effect of including long waveforms on [34.02 hours of independent LIGO noise](months/VALIDATION.md). At the same measured accidental count, the search recovered **810 of 864** strong long sweeps with those waveforms and **97 of 864** without them. The improvement persisted at half the strain.
 
-In a [controlled O3a test of the binary and glitch checks](power/README.md), 102 chirp shapes were tested at six accidental matches per hour. Of 2,236 injections per family, 87.1% of log chirps and 89.1% of simulated clock sweeps passed. So did 0.72% of lighter binaries and 0.98% of heavier binaries. These numbers describe that benchmark. Glitches remain a concern, especially when they overlap a real signal.
+**Ordinary mergers and glitches can still fool the search.** We reject some stronger binary fits and halve the score for ambiguous matches or an uneven response across frequency bands. Even with those checks, 18 of 5,184 simulated mergers passed at the validation benchmark. The loudest coincidence in the survey occurred near short detector disturbances.
 
-## What did the search tell us?
+## What did the observations tell us?
 
-We searched two disjoint samples spread across [LIGO’s O3b observing run](https://gwosc.org/O3/O3b/). The strongest match in the 47.53-hour primary sample scored 29.46. Accidental matches reached that score in 22 of 45 shifted searches. In the 47.62-hour independent sample, 25 of 45 shifted searches reached the strongest real score of 22.53.
+We searched 1,496.7 hours spread across [LIGO’s O3b observing run](https://gwosc.org/O3/O3b/), separate from validation. Three of the 45 shifted searches produced a louder coincidence than the strongest real match. None of the 13 matches with usable Virgo data had an unusually strong response there by our follow-up criterion.
 
-**The weaker matches did not repeat.** The primary sample contained 34 seconds above score 19, compared with 19.1 on average after shifting. We chose that threshold after inspecting the counts, so we fixed it for a [separate test](broad/README.md#did-the-excess-repeat). The independent sample had only 7 such seconds against a shifted average of 15.1.
+![Number and strength of LIGO matches compared with 45 searches of time-shifted recordings](months/results/survey.png)
 
-![Maximum real and time-shifted scores alongside recovery of artificial signals in LIGO O3b](broad/results/overview.png)
+**Eight matches favored rising waves** and passed the additional checks, compared with 4.60 on average after shifting. That excess deserves attention. Six were close to entries in the Gravity Spy detector catalog. Among matches without a nearby entry, we saw two against a shifted average of 1.71. [Neither stood out on its own](months/README.md#which-matches-favored-rising-waves). Missing catalog entries cannot establish that the instruments were quiet.
 
-**We can recognize some of the proposed waves.** In the primary sample, at a received root-sum-square strain of 2 × 10⁻²² Hz⁻¹ᐟ², the search recovered 92.8% of smooth clock sweeps, 94.9% of quadrupole waves and 46.8% of pulse trains. A [time-reversal test](broad/README.md#can-we-tell-whether-the-waves-speed-up) separated the recovered smooth waves from their reversed controls at this strength. Accidental matches can also favor rising frequency.
+**We can constrain the arrival rate of specific waves.** At a received root-sum-square strain of 2 × 10⁻²² Hz⁻¹ᐟ² the survey recovered 93.3% of simulated 33–39 cycle clock sweeps and 49.1% of pulse trains. Counting all 18 passing seconds as possible signals gives separate [90% upper limits](months/README.md#how-often-could-such-waves-arrive) of 0.466 long sweeps or 0.901 pulse trains per day under the modeled conditions. Rarer or weaker signals could easily escape these constraints.
 
-**The number of oscillations matters.** We tried a source rhythm inspired by an illustration in the collapse paper. For some starting times, the simulated wave completed 33–39 cycles between 35 and 350 Hz. At the same strain, a [test with longer templates](broad/README.md#does-the-larger-template-set-help-in-detector-noise) recovered 184 of 192 such clock sweeps, compared with 24 at the same measured accidental count using shorter templates. In a separate [search of 23.72 hours within the main sample](broad/README.md#did-a-longer-sweep-stand-out-in-the-observations), 8 of 45 shifted searches equaled or beat the strongest match to a longer template.
-
-**The observations constrain frequent, strong signals.** Only the 47.53-hour primary sample has a full sensitivity study. In that sample one second exceeded the fixed score threshold of 25, compared with 1.38 per shifted search. Counting that second as a possible signal gives [90% upper limits](broad/README.md#recovery-and-conditional-rate-bounds) of 2.67 clock sweeps, 2.61 quadrupole waves or 5.49 pulse trains per day at the stated strength. Even with perfect sensitivity, a population producing one event a month would have about a 94% chance of producing none in this sample.
-
-These limits apply to the artificial waveforms reaching Earth. Determining how often the proposed collapse occurs in nature would require a prediction of its outgoing radiation and much longer observations.
+The most useful missing piece is a prediction of the outgoing radiation from a nonspherical collapse. Without it, a search can test proposed signals at Earth but cannot settle whether cosmic censorship fails in nature.
 
 ## Explore the data
 
-The repository includes scored coincidences, injection trials, figures and reproducible analysis code. Raw strain stays outside Git. The [methods](broad/METHODS.md) explain the assumptions, checks and public downloads. The [external reviews](broad/reviews/README.md) discuss limitations of the design. Use Python 3.12 from the repository root.
+The repository includes scored coincidences, injection trials, figures and analysis code. Raw strain stays outside Git. The [methods](months/METHODS.md) explain the assumptions and public downloads. The [external reviews](months/reviews/README.md) cover the statistical design. Use Python 3.12 from the repository root.
 
 ```sh
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r followup/requirements.txt
-python broad/check.py
+python months/check.py
 ```
 
 This independent analysis uses the [Gravitational Wave Open Science Center](https://gwosc.org/O3/O3b/), the [GWTC-3 event catalog](https://gwosc.org/GWTC-3/) and [Gravity Spy](https://zenodo.org/records/5649212). For the collaboration’s all-sky search for short signals, see the [LIGO–Virgo–KAGRA O3 burst analysis](https://arxiv.org/abs/2107.03701).

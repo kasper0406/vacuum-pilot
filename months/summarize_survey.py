@@ -105,6 +105,9 @@ def report():
     assert list(live)==[g for g,_ in manifest()['survey']]
     seconds = sum(live.values())
     maxima = {k:0. for k in ORIGINAL}
+    calibration = next(float(t['threshold']) for t in read(RESULT/'validation_rates.csv')
+                       if t['mode']=='calibrated' and t['shapes']=='302')
+    calibrated = Counter()
     counts = Counter()
     byfile = defaultdict(Counter)
     with gzip.open(RESULT/'passing.csv.gz','rt') as f:
@@ -114,6 +117,8 @@ def report():
             g = int(a['file'])
             maxima[k] = max(maxima[k],q)
             counts[k] += 1
+            if q>calibration:
+                calibrated[k] += 1
             byfile[g]['shift' if k else 'real'] += 1
     details = read(RESULT/'detail.csv.gz')
     real = ordered([a for a in details if int(a['shift'])==0])
@@ -132,7 +137,7 @@ def report():
     rows = []
     for k in ORIGINAL:
         rows.append(dict(shift=k,seconds=seconds,n=counts[k],per_hour=counts[k]*3600/seconds,
-                         maximum=maxima[k],above25=len(high[k]),selected=len(subset[k]),
+                         calibrated=calibrated[k],maximum=maxima[k],above25=len(high[k]),selected=len(subset[k]),
                          selected_maximum=max((float(a['score']) for a in subset[k]),default=0.)))
     save(RESULT/'shifts.csv',rows)
     save(RESULT/'file_counts.csv',[dict(file=g,seconds=v,real=byfile[g]['real'],shifted=byfile[g]['shift'],
@@ -141,7 +146,7 @@ def report():
     enter(rows,subset[0],[t for k in ORIGINAL[1:] for t in subset[k]],'selected_maximum')
     rates(live,len(high[0]))
     print('survey',seconds,'seconds',seconds/86400,'days')
-    for col in ('n','above25','maximum','selected','selected_maximum'):
+    for col in ('n','calibrated','above25','maximum','selected','selected_maximum'):
         values = np.array([a[col] for a in rows])
         print(col,values[0],'shift mean',values[1:].mean(),'range',values[1:].min(),values[1:].max(),
               'equal or higher',sum(values[1:]>=values[0]))
